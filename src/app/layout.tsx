@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
-import logoImg from "../../s&h-logo.png";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ToastProvider } from "@/components/ui";
@@ -30,9 +29,9 @@ export const metadata: Metadata = {
   },
   description: SITE_CONFIG.description,
   icons: {
-    icon: logoImg.src,
-    shortcut: logoImg.src,
-    apple: logoImg.src,
+    icon: "/s&h-logo.png",
+    shortcut: "/s&h-logo.png",
+    apple: "/s&h-logo.png",
   },
 };
 

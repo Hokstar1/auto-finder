@@ -1,5 +1,6 @@
-import Image from "next/image";
-import logoImg from "../../../s&h-logo.png";
+"use client";
+
+import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 
 export interface BrandLogoProps {
@@ -16,7 +17,9 @@ const SIZE_CLASSES: Record<NonNullable<BrandLogoProps["size"]>, string> = {
 };
 
 /**
- * Official S&H Auto Finder logo component using the brand PNG asset.
+ * Official S&H Auto Finder logo component.
+ * Serves `/s&h-logo.png` from `public/` (so builds never fail on relative imports)
+ * and falls back cleanly to a crisp brand mark if the PNG isn't in `public/` yet.
  */
 export function BrandLogo({
   size = "md",
@@ -24,6 +27,8 @@ export function BrandLogo({
   priority = false,
   className,
 }: BrandLogoProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
   return (
     <span
       className={cn(
@@ -33,14 +38,21 @@ export function BrandLogo({
         className
       )}
     >
-      <Image
-        src={logoImg}
-        alt="S&H Auto Finder official logo"
-        fill
-        sizes={size === "lg" ? "80px" : size === "md" ? "56px" : "44px"}
-        priority={priority}
-        className="object-contain"
-      />
+      {!imgFailed ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src="/s&h-logo.png"
+          alt="S&H Auto Finder official logo"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          onError={() => setImgFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <span className="font-display text-lg font-extrabold italic tracking-tight text-brand-black">
+          S<span className="text-brand-red">&amp;H</span>
+        </span>
+      )}
     </span>
   );
 }

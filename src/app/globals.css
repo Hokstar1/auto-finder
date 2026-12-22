@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-black: #0a0a0a;
+  --brand-red: #e10600;
+  --brand-white: #ffffff;
+  --brand-gray: #f4f4f4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--brand-white);
+    color: var(--brand-black);
+  }
+
+  body {
+    background-color: var(--brand-white);
+    color: var(--brand-black);
+    font-family: var(--font-sans), "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-racing {
+    font-family: var(--font-display), "Barlow Condensed", "Impact", "Arial Narrow", Arial, sans-serif;
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
+
+  /* Accessible high-contrast focus ring using brand black/red */
+  :focus-visible {
+    outline: 2px solid var(--brand-red);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Slanted racing edges echoing the S&H Auto Finder logo banner */
+  .clip-slant {
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+
+  .clip-slant-sm {
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .clip-slant-right {
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+
+  .clip-slant-corner {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-wheel-spin,
+  .hero-speed-line,
+  .hero-engine-idle {
+    animation: none !important;
+  }
+}
+
+@keyframes heroWheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroSpeedLine {
+  0% {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+}
+
+@keyframes heroEngineIdle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+.hero-wheel-spin {
+  animation: heroWheelSpin 0.22s linear infinite;
+}
+
+.hero-speed-line {
+  animation: heroSpeedLine 0.75s linear infinite;
+}
+
+.hero-engine-idle {
+  animation: heroEngineIdle 0.18s ease-in-out infinite;
+}

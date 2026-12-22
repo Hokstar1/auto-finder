@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#F4F4F4"/>
+  <polygon points="0,0 800,0 800,90 0,130" fill="#0A0A0A"/>
+  <polygon points="560,0 800,0 800,90 520,104" fill="#E10600"/>
+  <g transform="translate(150,150)" fill="none" stroke="#0A0A0A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 175 L105 95 L295 85 L415 135 L465 155 L465 205 L45 205 Z" fill="#FFFFFF"/>
+    <circle cx="135" cy="208" r="38" fill="#0A0A0A"/>
+    <circle cx="135" cy="208" r="18" fill="#E10600" stroke="none"/>
+    <circle cx="385" cy="208" r="38" fill="#0A0A0A"/>
+    <circle cx="385" cy="208" r="18" fill="#E10600" stroke="none"/>
+    <path d="M130 135 L160 100 L285 95 L355 135 Z" fill="#F4F4F4"/>
+  </g>
+  <text x="48" y="62" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#FFFFFF">FOR SALE · S&amp;H AUTO FINDER</text>
+  <text x="400" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-style="italic" font-size="32" fill="#0A0A0A">2019 TOYOTA RAV4 XLE AWD</text>
+  <text x="400" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#E10600">SERREKUNDA · THE GAMBIA</text>
+</svg>

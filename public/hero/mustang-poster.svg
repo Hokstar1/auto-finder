@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0A0A"/>
+      <stop offset="60%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#0A0A0A"/>
+    </linearGradient>
+    <linearGradient id="redGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E10600" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E10600" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#E10600" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <!-- Racing diagonal stripes -->
+  <polygon points="1080,0 1240,0 920,900 760,900" fill="#E10600" opacity="0.16"/>
+  <polygon points="1270,0 1330,0 1010,900 950,900" fill="#E10600" opacity="0.35"/>
+  <polygon points="1355,0 1385,0 1065,900 1035,900" fill="#FFFFFF" opacity="0.12"/>
+  <!-- Road horizon & glow -->
+  <rect x="0" y="655" width="1600" height="6" fill="url(#redGlow)"/>
+  <line x1="0" y1="660" x2="1600" y2="660" stroke="#FFFFFF" stroke-opacity="0.15" stroke-width="2"/>
+  <!-- Stylized Ford Mustang GT Fastback Silhouette -->
+  <g transform="translate(260,305)">
+    <!-- Underglow -->
+    <ellipse cx="560" cy="355" rx="470" ry="24" fill="#E10600" opacity="0.24"/>
+    <!-- Body Shell -->
+    <path d="M95 275 L75 245 L110 198 L245 162 L440 82 L695 78 L865 135 L1035 160 L1085 205 L1080 268 L1015 282 L945 282 C945 228 845 228 845 282 L335 282 C335 228 235 228 235 282 L130 282 Z" fill="#1C1C1C" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3"/>
+    <!-- Hood Power Bulge & Racing Stripe -->
+    <path d="M685 110 L995 162 L960 185 L685 135 Z" fill="#E10600" opacity="0.88"/>
+    <!-- Fastback Windows -->
+    <path d="M315 162 L455 96 L675 94 L770 152 Z" fill="#0A0A0A" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+    <!-- Side Intake & Door Line -->
+    <path d="M400 185 L695 182 L715 248 L390 250 Z" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+    <!-- Rear Spoiler & Tri-Bar Tail Accent -->
+    <path d="M75 200 L125 186 L138 198 L85 210 Z" fill="#E10600"/>
+    <rect x="86" y="218" width="12" height="24" fill="#E10600"/>
+    <!-- Front GT Splitter & Headlight -->
+    <path d="M985 178 L1065 190 L1055 205 L990 198 Z" fill="#FFFFFF" opacity="0.9"/>
+    <path d="M1010 268 L1100 268 L1090 282 L1005 282 Z" fill="#E10600"/>
+    <!-- Rear Wheel -->
+    <circle cx="285" cy="285" r="68" fill="#0A0A0A" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4"/>
+    <circle cx="285" cy="285" r="42" fill="#1F1F1F" stroke="#E10600" stroke-width="3"/>
+    <circle cx="285" cy="285" r="14" fill="#E10600"/>
+    <!-- Front Wheel -->
+    <circle cx="895" cy="285" r="68" fill="#0A0A0A" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4"/>
+    <circle cx="895" cy="285" r="42" fill="#1F1F1F" stroke="#E10600" stroke-width="3"/>
+    <circle cx="895" cy="285" r="14" fill="#E10600"/>
+  </g>
+</svg>

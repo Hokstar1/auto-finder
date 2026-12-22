@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#F4F4F4"/>
+  <polygon points="0,0 800,0 800,90 0,130" fill="#0A0A0A"/>
+  <polygon points="560,0 800,0 800,90 520,104" fill="#E10600"/>
+  <g transform="translate(150,150)" fill="none" stroke="#0A0A0A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 175 L108 98 L305 90 L420 135 L465 158 L465 205 L45 205 Z" fill="#E2E2E2"/>
+    <circle cx="135" cy="208" r="38" fill="#0A0A0A"/>
+    <circle cx="135" cy="208" r="18" fill="#E10600" stroke="none"/>
+    <circle cx="385" cy="208" r="38" fill="#0A0A0A"/>
+    <circle cx="385" cy="208" r="18" fill="#E10600" stroke="none"/>
+    <path d="M132 135 L162 103 L292 98 L360 135 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="48" y="62" font-family="Arial, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#FFFFFF">FOR SALE · S&amp;H AUTO FINDER</text>
+  <text x="400" y="435" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-style="italic" font-size="32" fill="#0A0A0A">2020 HYUNDAI TUCSON GLS</text>
+  <text x="400" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#E10600">BANJUL · THE GAMBIA</text>
+</svg>

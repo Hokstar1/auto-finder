@@ -8,7 +8,10 @@ import type { AdminUser } from "@/types/database";
  */
 export async function ensureInitialSuperAdmin(): Promise<void> {
   const rawEmails = process.env.INITIAL_SUPER_ADMIN_EMAIL;
-  if (!rawEmails || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  const hasServerSecret = Boolean(
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY
+  );
+  if (!rawEmails || !hasServerSecret) {
     return;
   }
 

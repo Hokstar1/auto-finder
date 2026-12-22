@@ -43,14 +43,19 @@ const FALLBACK_SITE_SETTINGS: SiteSettings = {
   updated_at: new Date(0).toISOString(),
 };
 
+function hasPublicSupabaseEnv(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+  );
+}
+
 /**
  * Fetches global site settings from Supabase with safe fallback defaults.
  */
 export async function getPublicSiteSettings(): Promise<SiteSettings> {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  if (!hasPublicSupabaseEnv()) {
     return FALLBACK_SITE_SETTINGS;
   }
 
@@ -76,10 +81,7 @@ export async function getPublicSiteSettings(): Promise<SiteSettings> {
  * Fetches published featured vehicles from Supabase for the Home page.
  */
 export async function getFeaturedCars(limit = 6): Promise<Car[]> {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  if (!hasPublicSupabaseEnv()) {
     return [];
   }
 
@@ -107,10 +109,7 @@ export async function getFeaturedCars(limit = 6): Promise<Car[]> {
  * Fetches distinct car makes among published listings for quick search filters.
  */
 export async function getPublishedCarMakes(): Promise<string[]> {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  if (!hasPublicSupabaseEnv()) {
     return ["Toyota", "Mercedes-Benz", "Hyundai", "Kia"];
   }
 
@@ -141,10 +140,7 @@ export async function getPublishedCarMakes(): Promise<string[]> {
 export async function getPublishedCarsByType(
   listingType: ListingType
 ): Promise<Car[]> {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  if (!hasPublicSupabaseEnv()) {
     return [];
   }
 
@@ -173,10 +169,7 @@ export async function getPublishedCarsByType(
 export async function getPublishedCarBySlug(
   slug: string
 ): Promise<CarWithImages | null> {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  if (!hasPublicSupabaseEnv()) {
     return null;
   }
 
@@ -213,10 +206,7 @@ export async function getSimilarPublishedCars(
   car: Car,
   limit = 3
 ): Promise<Car[]> {
-  if (
-    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  ) {
+  if (!hasPublicSupabaseEnv()) {
     return [];
   }
 

@@ -27,9 +27,13 @@ export async function sendAdminNotificationEmail(
     process.env.NOTIFICATION_FROM_EMAIL?.trim() ||
     "S&H Auto Finder <onboarding@resend.dev>";
 
-  if (!apiKey || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  const hasServerSecret = Boolean(
+    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY
+  );
+
+  if (!apiKey || !hasServerSecret) {
     console.info(
-      "[notifications] Skipping admin email notification (RESEND_API_KEY or SUPABASE_SERVICE_ROLE_KEY not set)."
+      "[notifications] Skipping admin email notification (RESEND_API_KEY or SUPABASE_SECRET_KEY not set)."
     );
     return;
   }

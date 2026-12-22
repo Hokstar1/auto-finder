@@ -11,8 +11,8 @@ const FALLBACK_SITE_SETTINGS: SiteSettings = {
   opening_hours: SITE_CONFIG.openingHours,
   social_links: {
     facebook: "https://facebook.com",
-    instagram: "https://instagram.com",
-    tiktok: "https://tiktok.com",
+    instagram: "https://www.instagram.com/sh_auto4?hvrq=MWVseDF5MXo5dXZybQ==",
+    tiktok: "https://www.tiktok.com/@sh_auto4?_r=1&_t=ZS-9CS6fvhvp9I",
   },
   hero_text: {
     tagline: SITE_CONFIG.tagline,

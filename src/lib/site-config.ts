@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
     "Trusted car agent service in The Gambia connecting buyers with verified sellers and offering reliable car rentals across Banjul, Serrekunda, and Brikama.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2205027721").replace(/\D/g, ""),
-  phoneNumber: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+220-835027721" + " | " + "+220-835921134",
+  phoneNumber: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+220-835027721",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "shauto36@gmail.com",
   address: process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "Kairaba Avenue, Serrekunda, The Gambia",
   serviceAreas: "Banjul, Serrekunda, Brikama & surroundings",
@@ -26,8 +26,8 @@ export const NAV_LINKS = [
 
 export const SOCIAL_LINKS = [
   { label: "Facebook", href: "https://facebook.com", handle: "@shautofinder" },
-  { label: "Instagram", href: "https://instagram.com", handle: "@sh_auto4" },
-  { label: "TikTok", href: "https://tiktok.com", handle: "@sh_auto4" },
+  { label: "Instagram", href: "https://www.instagram.com/sh_auto4?hvrq=MWVseDF5MXo5dXZybQ==", handle: "@sh_auto4" },
+  { label: "TikTok", href: "https://www.tiktok.com/@sh_auto4?_r=1&_t=ZS-9CS6fvhvp9I", handle: "@sh_auto4" },
 ] as const;
 
 /**

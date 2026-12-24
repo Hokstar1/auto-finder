@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_VIDEO_SRC = "/hero/mustang-reveal.mp4";
+const HERO_POSTER_SRC = "/hero/mustang.webp";
 
 const WIND_STREAKS = [
   { top: "36%", width: "38%", height: "1px", delay: "0s", duration: "1.1s", red: false },
@@ -167,6 +168,8 @@ export function MustangHero({
         <video
           ref={videoRef}
           src={HERO_VIDEO_SRC}
+          poster={HERO_POSTER_SRC}
+          aria-label="Ford Mustang GT featured by S&H Auto Finder"
           autoPlay
           muted
           playsInline
@@ -253,6 +256,9 @@ export function MustangHero({
           </div>
 
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold italic uppercase tracking-tight leading-[0.95] text-brand-white drop-shadow">
+            <span className="sr-only">
+              S&amp;H Auto Finder — Cars for Sale &amp; Rent in The Gambia.{" "}
+            </span>
             {tagline}
           </h1>
 

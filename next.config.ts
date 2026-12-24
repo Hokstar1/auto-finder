@@ -28,10 +28,16 @@ const nextConfig: NextConfig = {
     ],
   },
   async headers() {
+    // Vercel preview deployments should never be indexed in search results.
+    const headers =
+      process.env.VERCEL_ENV === "preview"
+        ? [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }]
+        : securityHeaders;
+
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders,
+        headers,
       },
     ];
   },

@@ -393,6 +393,7 @@ export function RentalCatalog({
 
           {/* Results Column */}
           <div className="lg:col-span-9 space-y-6">
+            <h2 className="sr-only">Available rental cars in The Gambia</h2>
             {/* Top Controls Bar */}
             <Card surface="white" className="p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

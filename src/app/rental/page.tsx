@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getPublishedCarsByType, getPublicSiteSettings } from "@/lib/public-data";
 import { RentalCatalog, type RentalSortOption } from "@/components/rental/RentalCatalog";
-import { SITE_CONFIG } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -9,10 +8,14 @@ export const metadata: Metadata = {
   title: "Car Rentals in The Gambia",
   description:
     "Rent reliable sedans and 4x4 SUVs in The Gambia with daily, weekly, and monthly GMD rates. Banjul Airport, Serrekunda, and Kololi delivery.",
+  alternates: {
+    canonical: "/rental",
+  },
   openGraph: {
-    title: `Car Rentals in The Gambia | ${SITE_CONFIG.name}`,
+    title: "Car Rentals in The Gambia | S&H Auto Finder",
     description:
       "Affordable daily, weekly, and monthly car rentals across Banjul, Serrekunda, and Brikama.",
+    url: "/rental",
     type: "website",
   },
 };

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { getPublishedCarsByType, getPublicSiteSettings } from "@/lib/public-data";
 import { SaleCatalog, type SaleSortOption } from "@/components/sale/SaleCatalog";
-import { SITE_CONFIG } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 
@@ -9,10 +8,14 @@ export const metadata: Metadata = {
   title: "Cars for Sale in The Gambia",
   description:
     "Browse verified cars for sale in Banjul, Serrekunda, and Brikama. Filter by make, model, year, GMD price, transmission, and mileage.",
+  alternates: {
+    canonical: "/sale",
+  },
   openGraph: {
-    title: `Cars for Sale in The Gambia | ${SITE_CONFIG.name}`,
+    title: "Cars for Sale in The Gambia | S&H Auto Finder",
     description:
       "Browse verified cars for sale in The Gambia with transparent GMD pricing and inspection support.",
+    url: "/sale",
     type: "website",
   },
 };

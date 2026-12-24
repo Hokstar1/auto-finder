@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 export interface BrandLogoProps {
@@ -14,6 +15,12 @@ const SIZE_CLASSES: Record<NonNullable<BrandLogoProps["size"]>, string> = {
   sm: "h-11 w-11",
   md: "h-14 w-14",
   lg: "h-20 w-20",
+};
+
+const SIZE_PIXELS: Record<NonNullable<BrandLogoProps["size"]>, number> = {
+  sm: 44,
+  md: 56,
+  lg: 80,
 };
 
 /**
@@ -39,12 +46,13 @@ export function BrandLogo({
       )}
     >
       {!imgFailed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <Image
           src="/s&h-logo.png"
           alt="S&H Auto Finder official logo"
-          loading={priority ? "eager" : "lazy"}
-          decoding="async"
+          width={SIZE_PIXELS[size]}
+          height={SIZE_PIXELS[size]}
+          priority={priority}
+          loading={priority ? undefined : "lazy"}
           onError={() => setImgFailed(true)}
           className="h-full w-full object-contain"
         />

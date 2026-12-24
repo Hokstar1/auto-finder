@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -88,11 +89,14 @@ export function CarGallery({ title, images }: CarGalleryProps) {
           aria-label="Open full-screen photo zoom"
           className="block h-full w-full cursor-zoom-in"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={currentUrl}
-            alt={`${title} — photo ${activeIndex + 1}`}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+            alt={`${title} — photo ${activeIndex + 1} of ${safeImages.length}`}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            unoptimized={currentUrl.toLowerCase().endsWith(".svg")}
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
           />
         </button>
 
@@ -146,11 +150,13 @@ export function CarGallery({ title, images }: CarGalleryProps) {
                   : "border-transparent opacity-65 hover:opacity-100"
               )}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={url}
-                alt={`${title} thumbnail ${idx + 1}`}
+                alt={`${title} — photo ${idx + 1} thumbnail`}
+                width={96}
+                height={64}
                 loading="lazy"
+                unoptimized={url.toLowerCase().endsWith(".svg")}
                 className="h-full w-full object-cover"
               />
             </button>
@@ -206,11 +212,13 @@ export function CarGallery({ title, images }: CarGalleryProps) {
             onTouchEnd={handleTouchEnd}
             className="relative flex-1 overflow-auto flex items-center justify-center p-4"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={currentUrl}
-              alt={`${title} zoomed photo ${activeIndex + 1}`}
+              alt={`${title} — enlarged photo ${activeIndex + 1} of ${safeImages.length}`}
+              width={1200}
+              height={750}
               onClick={() => setZoomed((z) => !z)}
+              unoptimized={currentUrl.toLowerCase().endsWith(".svg")}
               className={cn(
                 "max-h-[82vh] max-w-full object-contain transition-transform duration-200",
                 zoomed ? "scale-150 sm:scale-[2] cursor-zoom-out" : "scale-100 cursor-zoom-in"

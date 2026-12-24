@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Calendar, Fuel, Gauge, MapPin, Settings2 } from "lucide-react";
 import { formatVehiclePrice, type DisplayCurrency } from "@/lib/currency";
 import { Badge, ButtonLink, Card, CardContent, CardFooter } from "@/components/ui";
@@ -28,6 +29,7 @@ export function CarCard({
     : formatVehiclePrice(car.sale_price, currency, exchangeRates);
 
   const detailHref = `/cars/${car.slug}`;
+  const coverImageAlt = `${car.title} — ${isRental ? "car available for rent" : "car for sale"} in The Gambia`;
 
   return (
     <Card surface={surface} interactive accentTop className="flex h-full flex-col">
@@ -37,13 +39,14 @@ export function CarCard({
         className="group relative block aspect-[16/10] w-full overflow-hidden bg-brand-gray"
       >
         {car.cover_image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={car.cover_image_url}
-            alt={car.title}
+            alt={coverImageAlt}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            unoptimized={car.cover_image_url.toLowerCase().endsWith(".svg")}
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-brand-gray text-xs font-medium text-brand-muted">

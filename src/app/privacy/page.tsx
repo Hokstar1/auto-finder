@@ -5,6 +5,13 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `How ${SITE_CONFIG.name} collects, uses, and protects your contact and enquiry information in The Gambia.`,
+  alternates: {
+    canonical: "/privacy",
+  },
+  openGraph: {
+    title: `Privacy Policy | ${SITE_CONFIG.name}`,
+    url: "/privacy",
+  },
 };
 
 export default function PrivacyPolicyPage() {

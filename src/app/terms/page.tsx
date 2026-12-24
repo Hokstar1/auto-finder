@@ -5,6 +5,13 @@ import { SITE_CONFIG } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: `Terms of service for buying, sourcing, and renting vehicles through ${SITE_CONFIG.name} in The Gambia.`,
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    title: `Terms & Conditions | ${SITE_CONFIG.name}`,
+    url: "/terms",
+  },
 };
 
 export default function TermsPage() {

@@ -304,6 +304,7 @@ export function CarDetailClient({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Spec Table */}
         <Card surface="white" className="lg:col-span-6 p-6 space-y-4">
+          <h2 className="sr-only">Vehicle specifications</h2>
           <SectionTag>Specifications</SectionTag>
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y sm:divide-y-0">
             {specs.map((spec) => (
@@ -322,6 +323,7 @@ export function CarDetailClient({
         <div className="lg:col-span-6 space-y-6">
           {car.description && (
             <Card surface="white" className="p-6 space-y-3">
+              <h2 className="sr-only">Vehicle overview</h2>
               <SectionTag tone="red">Vehicle Overview</SectionTag>
               <p className="text-sm text-brand-black leading-relaxed whitespace-pre-line">
                 {car.description}
@@ -331,6 +333,7 @@ export function CarDetailClient({
 
           {car.features && car.features.length > 0 && (
             <Card surface="white" className="p-6 space-y-4">
+              <h2 className="sr-only">Key features</h2>
               <SectionTag>Key Features</SectionTag>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {car.features.map((feat) => (

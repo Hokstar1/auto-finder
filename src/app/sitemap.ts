@@ -1,20 +1,21 @@
 import type { MetadataRoute } from "next";
 import { createAnonClient } from "@/lib/supabase/server";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");
+  const baseUrl = SITE_URL;
   const now = new Date();
 
+  // Only routes that actually exist on the public site.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: now, changeFrequency: "daily", priority: 1 },
-    { url: `${baseUrl}/sale`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/rental`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/`, changeFrequency: "daily", priority: 1 },
+    { url: `${baseUrl}/sale`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/rental`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   if (

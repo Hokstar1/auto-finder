@@ -7,6 +7,7 @@ import {
 } from "@/lib/public-data";
 import { formatVehiclePrice } from "@/lib/currency";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { SITE_URL } from "@/lib/seo";
 import { CarDetailClient } from "@/components/cars/CarDetailClient";
 import { CarCard } from "@/components/public/CarCard";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -15,10 +16,10 @@ import { SectionTag } from "@/components/ui";
 export const dynamic = "force-dynamic";
 
 function resolveAbsoluteImageUrl(url: string | null): string {
-  const fallback = `${SITE_CONFIG.siteUrl}/placeholders/sale-rav4.svg`;
+  const fallback = `${SITE_URL}/placeholders/sale-rav4.svg`;
   if (!url) return fallback;
   if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  return `${SITE_CONFIG.siteUrl}${url.startsWith("/") ? url : `/${url}`}`;
+  return `${SITE_URL}${url.startsWith("/") ? url : `/${url}`}`;
 }
 
 export async function generateMetadata({
@@ -32,6 +33,7 @@ export async function generateMetadata({
   if (!car) {
     return {
       title: "Vehicle Not Found",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -50,7 +52,7 @@ export async function generateMetadata({
   const ogImage = resolveAbsoluteImageUrl(
     car.cover_image_url || car.car_images[0]?.image_url || null
   );
-  const canonicalUrl = `${SITE_CONFIG.siteUrl}/cars/${car.slug}`;
+  const canonicalUrl = `${SITE_URL}/cars/${car.slug}`;
 
   return {
     title,
@@ -98,10 +100,36 @@ export default async function CarDetailPage({
   }
 
   const similarCars = await getSimilarPublishedCars(car, 3);
-  const carPageUrl = `${SITE_CONFIG.siteUrl}/cars/${car.slug}`;
+  const carPageUrl = `${SITE_URL}/cars/${car.slug}`;
   const primaryImage = resolveAbsoluteImageUrl(
     car.cover_image_url || car.car_images[0]?.image_url || null
   );
+
+  const price = car.listing_type === "rental" ? car.rental_price_day : car.sale_price;
+  const offer =
+    price !== null && price !== undefined
+      ? {
+          "@type": "Offer",
+          priceCurrency: "GMD",
+          availability:
+            car.status === "available"
+              ? "https://schema.org/InStock"
+              : "https://schema.org/OutOfStock",
+          url: carPageUrl,
+          // Rental prices are daily rates; use a UnitPriceSpecification so
+          // search engines do not read them as purchase prices.
+          ...(car.listing_type === "rental"
+            ? {
+                priceSpecification: {
+                  "@type": "UnitPriceSpecification",
+                  price,
+                  priceCurrency: "GMD",
+                  unitText: "DAY",
+                },
+              }
+            : { price }),
+        }
+      : undefined;
 
   const vehicleSchema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -125,19 +153,7 @@ export default async function CarDetailPage({
         : "https://schema.org/UsedCondition",
     image: primaryImage,
     url: carPageUrl,
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "GMD",
-      price:
-        car.listing_type === "rental"
-          ? car.rental_price_day ?? undefined
-          : car.sale_price ?? undefined,
-      availability:
-        car.status === "available"
-          ? "https://schema.org/InStock"
-          : "https://schema.org/OutOfStock",
-      url: carPageUrl,
-    },
+    offers: offer,
   };
 
   return (

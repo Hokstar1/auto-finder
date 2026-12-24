@@ -288,5 +288,5 @@ insert into public.admins (email, role, added_by)
 values
   ('shauto36@gmail.com', 'super_admin', 'seed'),
   ('henrykyeremeh28@gmail.com', 'super_admin', 'seed'),
-  ('saineydanjo@gmail.com', 'super_admin', 'seed')
+  ('honorablesaineydanjo@gmail.com', 'super_admin', 'seed')
 on conflict (email) do nothing;

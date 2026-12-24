@@ -1,6 +1,12 @@
 import { createBrowserClient } from "@supabase/ssr";
 
 /**
+ * Short-lived marker used only to recognize a Google OAuth code that Supabase
+ * delivered to the site root (Site URL fallback) instead of /auth/callback.
+ */
+export const OAUTH_PENDING_STORAGE_KEY = "sh_oauth_pending";
+
+/**
  * Creates a Supabase client for use in Client Components.
  * Uses only public anon credentials governed by Row-Level Security.
  */

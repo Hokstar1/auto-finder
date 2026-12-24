@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, ArrowLeft, ShieldCheck } from "lucide-react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, OAUTH_PENDING_STORAGE_KEY } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/layout";
 import { Button, Card, SectionTag } from "@/components/ui";
 
@@ -18,6 +18,14 @@ export function AdminLoginCard({ errorType }: AdminLoginCardProps) {
   const [loading, setLoading] = useState(false);
   const [clientError, setClientError] = useState<string | null>(null);
 
+  useEffect(() => {
+    try {
+      window.sessionStorage.removeItem(OAUTH_PENDING_STORAGE_KEY);
+    } catch {
+      // Ignore storage access restrictions.
+    }
+  }, []);
+
   const errorMessage =
     clientError ||
     (errorType === "unauthorized"
@@ -31,6 +39,12 @@ export function AdminLoginCard({ errorType }: AdminLoginCardProps) {
     setClientError(null);
 
     try {
+      try {
+        window.sessionStorage.setItem(OAUTH_PENDING_STORAGE_KEY, "1");
+      } catch {
+        // Ignore storage access restrictions; explicit /auth/callback still works.
+      }
+
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -43,10 +57,20 @@ export function AdminLoginCard({ errorType }: AdminLoginCardProps) {
       });
 
       if (error) {
+        try {
+          window.sessionStorage.removeItem(OAUTH_PENDING_STORAGE_KEY);
+        } catch {
+          // Ignore storage access restrictions.
+        }
         setClientError(error.message);
         setLoading(false);
       }
     } catch (err) {
+      try {
+        window.sessionStorage.removeItem(OAUTH_PENDING_STORAGE_KEY);
+      } catch {
+        // Ignore storage access restrictions.
+      }
       setClientError(
         err instanceof Error ? err.message : "Failed to initialize Google sign-in."
       );
